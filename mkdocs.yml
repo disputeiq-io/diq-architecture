@@ -1,0 +1,30 @@
+site_name: DisputeIQ Architecture
+site_description: System architecture, C4 models, and ADRs for the DisputeIQ multi-tenant dispute resolution platform.
+repo_name: disputeiq-platform/diq-architecture
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - admonition
+  - tables
+
+nav:
+  - Overview: index.md
+  - C4 Models:
+      - Context (Level 1): c4-context.md
+      - Containers (Level 2): c4-containers.md
+  - ADRs:
+      - ADR-0001 Polyrepo Architecture: adr/ADR-0001-polyrepo-architecture.md
+      - ADR-0002 GitOps ApplicationSets & Kargo: adr/ADR-0002-gitops-applicationsets-and-kargo.md
+      - ADR-0003 Istio Ambient Mesh mTLS: adr/ADR-0003-istio-ambient-mesh-mtls.md
+      - ADR-0004 Java Virtual Threads over WebFlux: adr/ADR-0004-java-virtual-threads-over-webflux.md

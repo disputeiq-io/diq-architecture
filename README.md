@@ -13,3 +13,4 @@ System architecture site, C4 diagrams, and Architecture Decision Records for **D
 - [ADR-0004: Java Virtual Threads over WebFlux](docs/adr/ADR-0004-java-virtual-threads-over-webflux.md)
 - [ADR-0005: Pooled Multi-Tenancy with Postgres RLS](docs/adr/ADR-0005-pooled-multi-tenancy-with-postgres-rls.md)
 - [ADR-0006: Layered Idempotency Strategy](docs/adr/ADR-0006-layered-idempotency-strategy.md)
+- [ADR-0007: Transactional Outbox & Inbox Deduplication](docs/adr/ADR-0007-transactional-outbox-and-inbox-deduplication.md)

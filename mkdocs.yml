@@ -31,3 +31,4 @@ nav:
       - ADR-0005 Pooled Multi-Tenancy & Postgres RLS: adr/ADR-0005-pooled-multi-tenancy-with-postgres-rls.md
       - ADR-0006 Layered Idempotency Strategy: adr/ADR-0006-layered-idempotency-strategy.md
       - ADR-0007 Transactional Outbox & Inbox Deduplication: adr/ADR-0007-transactional-outbox-and-inbox-deduplication.md
+      - ADR-0008 Hybrid RAG & Agentic Triage Graph: adr/ADR-0008-hybrid-rag-and-agentic-triage-graph.md

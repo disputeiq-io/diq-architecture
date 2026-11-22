@@ -14,3 +14,4 @@ System architecture site, C4 diagrams, and Architecture Decision Records for **D
 - [ADR-0005: Pooled Multi-Tenancy with Postgres RLS](docs/adr/ADR-0005-pooled-multi-tenancy-with-postgres-rls.md)
 - [ADR-0006: Layered Idempotency Strategy](docs/adr/ADR-0006-layered-idempotency-strategy.md)
 - [ADR-0007: Transactional Outbox & Inbox Deduplication](docs/adr/ADR-0007-transactional-outbox-and-inbox-deduplication.md)
+- [ADR-0008: Hybrid RAG & Agentic Triage Graph](docs/adr/ADR-0008-hybrid-rag-and-agentic-triage-graph.md)

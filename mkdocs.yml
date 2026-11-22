@@ -1,6 +1,6 @@
 site_name: DisputeIQ Architecture
 site_description: System architecture, C4 models, and ADRs for the DisputeIQ multi-tenant dispute resolution platform.
-repo_name: disputeiq-platform/diq-architecture
+repo_name: disputeiq-io/diq-architecture
 
 theme:
   name: material

@@ -1,17 +1,20 @@
 # diq-architecture
 
-System architecture site, C4 diagrams, and Architecture Decision Records for **DisputeIQ**.
+System architecture documentation, C4 diagrams, and Architecture Decision Records (ADRs) for the **DisputeIQ** platform (`mkdocs.yml`).
 
-## Documents
+## Architecture Documentation
 
-- [System Overview](docs/index.md)
-- [C4 Level 1 — Context](docs/c4-context.md)
-- [C4 Level 2 — Containers](docs/c4-containers.md)
-- [ADR-0001: Polyrepo Architecture](docs/adr/ADR-0001-polyrepo-architecture.md)
-- [ADR-0002: GitOps ApplicationSets & Kargo](docs/adr/ADR-0002-gitops-applicationsets-and-kargo.md)
-- [ADR-0003: Istio Ambient Mesh mTLS](docs/adr/ADR-0003-istio-ambient-mesh-mtls.md)
-- [ADR-0004: Java Virtual Threads over WebFlux](docs/adr/ADR-0004-java-virtual-threads-over-webflux.md)
-- [ADR-0005: Pooled Multi-Tenancy with Postgres RLS](docs/adr/ADR-0005-pooled-multi-tenancy-with-postgres-rls.md)
-- [ADR-0006: Layered Idempotency Strategy](docs/adr/ADR-0006-layered-idempotency-strategy.md)
-- [ADR-0007: Transactional Outbox & Inbox Deduplication](docs/adr/ADR-0007-transactional-outbox-and-inbox-deduplication.md)
-- [ADR-0008: Hybrid RAG & Agentic Triage Graph](docs/adr/ADR-0008-hybrid-rag-and-agentic-triage-graph.md)
+- [`docs/index.md`](docs/index.md): Architecture overview.
+- [`docs/c4-context.md`](docs/c4-context.md): Level 1 C4 system context diagram.
+- [`docs/c4-containers.md`](docs/c4-containers.md): Level 2 C4 container topology across services, databases, Kafka, and gateway.
+
+## Architecture Decision Records (ADRs)
+
+- [`ADR-0001`](docs/adr/ADR-0001-polyrepo-architecture.md): Polyrepo architecture across DisputeIQ services and platform tooling.
+- [`ADR-0002`](docs/adr/ADR-0002-gitops-applicationsets-and-kargo.md): GitOps ApplicationSets and Kargo promotion.
+- [`ADR-0003`](docs/adr/ADR-0003-istio-ambient-mesh-mtls.md): Istio ambient mesh strict mTLS.
+- [`ADR-0004`](docs/adr/ADR-0004-java-virtual-threads-over-webflux.md): Java 21 Virtual Threads over WebFlux.
+- [`ADR-0005`](docs/adr/ADR-0005-pooled-multi-tenancy-with-postgres-rls.md): Pooled multi-tenancy with PostgreSQL Row-Level Security (RLS).
+- [`ADR-0006`](docs/adr/ADR-0006-layered-idempotency-strategy.md): Layered idempotency strategy.
+- [`ADR-0007`](docs/adr/ADR-0007-transactional-outbox-and-inbox-deduplication.md): Transactional outbox and inbox deduplication.
+- [`ADR-0008`](docs/adr/ADR-0008-hybrid-rag-and-agentic-triage-graph.md): Hybrid RAG (`pgvector` + FTS + RRF) and agentic triage graph.

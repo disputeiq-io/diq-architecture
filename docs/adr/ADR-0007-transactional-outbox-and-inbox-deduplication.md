@@ -14,11 +14,12 @@ Additionally, Kafka delivers at-least-once semantics, so downstream consumers su
 
 ## Decision
 
-1. **Transactional Outbox (`outbox_event`)**:
+1. **Transactional Outbox & Live KRaft Kafka Relay (`outbox_event`)**:
    - Services that own PostgreSQL state (`diq-dispute-service`, `diq-document-service`) persist CloudEvents-compatible records (`event_id`, `tenant_id`, `aggregate_type`, `aggregate_id`, `event_type`, `topic`, `payload_json`, `status`, `created_at`) inside the **exact same `@Transactional` database commit** as the domain write.
    - `outbox_event` enforces tenant isolation via PostgreSQL Row-Level Security (`app.tenant_id`).
+   - A live outbox relay publishes pending records to **KRaft Apache Kafka** (`apache/kafka:3.9.0` locally; Strimzi KRaft in GitOps clusters), driving `diq-dispute-service -> Kafka -> diq-notification-service -> SSE` real-time updates without ZooKeeper.
 2. **Consumer Inbox Deduplication (`processed_event` / `InboxDeduplicator`)**:
-   - Consumers record `(consumer_group, event_id)` atomically via `InboxDeduplicator.tryClaim(...)` before applying side effects (timeline updates, SSE fan-out). Duplicate redeliveries short-circuit cleanly with `DUPLICATE`.
+   - `diq-notification-service` and downstream Kafka consumers record `(consumer_group, event_id)` atomically via `InboxDeduplicator.tryClaim(...)` before applying side effects (timeline updates, SSE fan-out). Duplicate redeliveries short-circuit cleanly with `DUPLICATE`.
 3. **DLQ & Deterministic Replay**:
    - Transient or poison failures route to `<topic>.dlq` / `DeadLetterQueueStore` preserving `dlqId`, `tenantId`, `originalTopic`, `eventId`, `payloadJson`, and failure reason so operators can inspect and replay deterministically without corrupting timelines.
 4. **Avro Contract Registry (`diq-event-schemas`)**:

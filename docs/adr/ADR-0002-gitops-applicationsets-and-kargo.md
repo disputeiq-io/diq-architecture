@@ -11,11 +11,11 @@ Deploying a microservice platform across `dev`, `staging`, and `prod` environmen
 
 Use a centralized GitOps repository (`diq-gitops`) combining:
 
-1. **Argo CD `ApplicationSets`** scanning `envs/<env>/apps/*.yaml` release manifests to generate independent `Application` resources per service and environment.
-2. **Per-service OCI Helm charts** pushed to `ghcr.io/disputeiq-io/charts`, built atop a shared `diq-helm-library` chart for uniform probes, PDBs, restricted Pod Security Standards, and Istio policies.
+1. **Argo CD `ApplicationSets`** scanning `envs/<env>/apps/*.yaml` (`dev`, `staging`, `prod`) release manifests to generate independent `Application` resources across all 9 services.
+2. **Per-service OCI Helm charts** pushed to `ghcr.io/disputeiq-io/charts`, built atop a shared `diq-helm-library` chart for uniform probes, PDBs, restricted Pod Security Standards, and Istio Ambient `AuthorizationPolicy` rules per service.
 3. **Kargo** (`Warehouse`, `Stage`, `PromotionTask`) to promote verified freight (`dev` -> `staging` -> `prod`) through Git commits/PRs.
 4. **Argo Rollouts** with Prometheus + Istio traffic-splitting canary analysis for progressive delivery.
-5. Retain a `charts/diq-stack` **umbrella chart exclusively for single-command local/kind demo installs**.
+5. Maintain a full **9-service `charts/diq-stack` umbrella chart** (all 8 backend services plus `diq-web`) for single-command local/kind installs alongside Strimzi KRaft Kafka and Istio Ambient `STRICT` mTLS policies.
 
 ## Consequences
 

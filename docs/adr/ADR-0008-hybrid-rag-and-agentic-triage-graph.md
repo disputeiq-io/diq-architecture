@@ -5,7 +5,7 @@
 
 ## Context
 
-Card-network dispute adjudication depends on both exact lexical markers (reason codes like `10.4`, `13.1`, `12.6`, rule identifiers like `RULE-VISA-10.4-CE30`, ARN/order references) and semantic concepts (e.g., *"customer claims parcel was stolen from porch"* mapping to *"Merchandise Not Received — carrier Proof of Delivery"*). Pure dense vector search misses exact reason-code numbers; pure keyword search misses semantic paraphrases.
+Card-network dispute adjudication depends on both exact lexical markers (reason codes like `10.4`, `13.1`, `12.6`, synthetic `CardNet` rule identifiers like `RULE-CN-10.4-CE30`, ARN/order references) and semantic concepts (e.g., *"customer claims parcel was stolen from porch"* mapping to *"Merchandise Not Received — carrier Proof of Delivery"*). Pure dense vector search misses exact reason-code numbers; pure keyword search misses semantic paraphrases.
 
 Furthermore, automated dispute representment cannot rely on an unconstrained single-turn LLM prompt:
 1. Unverified citations risk hallucinating non-existent network rules.
@@ -29,10 +29,14 @@ Furthermore, automated dispute representment cannot rely on an unconstrained sin
      3. `RETRIEVE_RULEBOOK_HYBRID`
      4. `EVALUATE_EVIDENCE_GAPS`
      5. `DRAFT_CITED_REPRESENTMENT` (versioned prompt `triage-v1`)
-     6. `GROUNDEDNESS_AND_PII_JUDGE` (`GroundednessJudge` verifies every `[RULE-...]` citation belongs to the retrieved chunk set, checks egress for zero unmasked PANs, and enforces `TenantTokenBudget`).
+     6. `GROUNDEDNESS_AND_PII_JUDGE` (`GroundednessJudge` verifies every `[RULE-CN-*]` citation belongs to the retrieved chunk set, checks egress for zero unmasked PANs, and enforces `TenantTokenBudget`).
    - Emits `ai.case.triaged.v1` and `ai.recommendation.generated.v1` via transactional outbox; never transitions case state to `RESPONDED` without human approval.
-4. **CI Evaluation Gate**:
-   - `TriageEvalHarnessUseCase` runs a golden evaluation suite in JUnit (`AgentEvalGateTest`) enforcing Reason-Code Decision Accuracy $\ge 0.90$, Retrieval Recall@5 $\ge 0.90$, Citation Precision $= 1.00$, and Groundedness $\ge 0.90$.
+4. **Optional OpenAI / Ollama Adapters with Mandatory Pre-Egress Scrubbing & Fail-Safe Fallback**:
+   - Both `diq-agent-service` (chat/triage/Copilot generation) and `diq-knowledge-service` (chunk/query embeddings) support optional **OpenAI** (hosted) and **Ollama** (local) provider adapters alongside a deterministic baseline implementation.
+   - Every external model or embedding request passes through mandatory pre-egress `PiiRedactor` scrubbing (Luhn-validated PAN, email, and phone masking) and `TenantTokenBudget` accounting before leaving the service boundary.
+   - If no external provider is configured, an upstream call times out/errors, or `GroundednessJudge` rejects an ungrounded/non-compliant response, the pipeline automatically fails safe to the deterministic citation-verified fallback so analyst workflows never stall or emit ungrounded output.
+5. **CI Evaluation Gate**:
+   - `TriageEvalHarnessUseCase` runs a golden evaluation suite in JUnit (`AgentEvalGateTest`) enforcing Reason-Code Decision Accuracy $\ge 0.90$, Retrieval Recall@5 $\ge 0.90$, Citation Precision $= 1.00$, and Groundedness $\ge 0.90$, with HITL analyst feedback (`recommendation_reviews`) exporting anonymized edge cases back into the golden eval suite.
 
 ## Consequences
 
